@@ -1,10 +1,10 @@
-package ort.da.experto;
+package ort.da.sistemafacturas;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ExpertoApplicationTests {
+class SistemaFacturasApplicationTests {
 
 	@Test
 	void contextLoads() {
