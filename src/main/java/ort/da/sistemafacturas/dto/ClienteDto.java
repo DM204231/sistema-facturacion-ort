@@ -1,12 +1,12 @@
 package ort.da.sistemafacturas.dto;
 
 import java.util.List;
-import lombok.Data;
+import lombok.Getter;
 import ort.da.sistemafacturas.modelo.Cliente;
 
-@Data
 public class ClienteDto {
 
+    @Getter
     private String nombre;
 
     public ClienteDto(Cliente cliente) {
@@ -18,5 +18,4 @@ public class ClienteDto {
                 .map(ClienteDto::new)
                 .toList();
     }
-
 }
