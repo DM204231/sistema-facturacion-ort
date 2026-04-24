@@ -5,6 +5,8 @@ import lombok.Setter;
 
 public class Producto {
     @Getter
+    private int codigo;
+    @Getter
     @Setter
     private String nombre;
     @Getter
@@ -17,7 +19,8 @@ public class Producto {
     @Setter
     private Proveedor proveedor;
 
-    public Producto(String nombre, int precio, int stock, Proveedor proveedor) {
+    public Producto(int codigo,String nombre, int precio, int stock, Proveedor proveedor) {
+        this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
@@ -26,7 +29,7 @@ public class Producto {
 
     @Override
     public String toString() {
-        return "Producto{" + "nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + '}';
+        return "Producto{" +"codigo=" + codigo + "nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + '}';
     }
 
     public void agregarAProveedor() {

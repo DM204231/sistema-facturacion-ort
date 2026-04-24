@@ -28,8 +28,63 @@ public class ServicioClientes {
         clientes = new ArrayList<>();
     }
 
-    public void agregar(Cliente c) {
-        clientes.add(c);
+    public void agregar(Cliente cliente) {
+        clientes.add(cliente);
+    }
+
+    public ArrayList<Cliente> obtenerClientes() {
+        return clientes;
+    }
+
+    public Cliente buscarPorCedula(String cedula) {
+        for (Cliente cliente : clientes) {
+            if (cliente.getCedula().equals(cedula)) {
+                return cliente;
+            }
+        }
+        return null;
+    }
+
+    public boolean existeClienteConCedula(String cedula) {
+        return buscarPorCedula(cedula) != null;
+    }
+
+    public boolean cedulaValida(String cedula) {
+        if (cedula == null) {
+            return false;
+        }
+
+        return cedula.matches("\\d{6,8}");
+    }
+
+    public boolean datosClienteValidos(String nombre, String email) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            return false;
+        }
+
+        if (email == null || !email.contains("@") || !email.contains(".")) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public boolean altaCliente(String cedula, String nombre, String email) {
+        if (!cedulaValida(cedula)) {
+            return false;
+        }
+
+        if (existeClienteConCedula(cedula)) {
+            return false;
+        }
+
+        if (!datosClienteValidos(nombre, email)) {
+            return false;
+        }
+
+        Cliente cliente = new Cliente(nombre, cedula, email);
+        agregar(cliente);
+        return true;
     }
 
     public ArrayList<Cliente> clientesNoCompraronProductoMasBarato() {
@@ -67,5 +122,4 @@ public class ServicioClientes {
         }
         return resultado;
     }
-
 }

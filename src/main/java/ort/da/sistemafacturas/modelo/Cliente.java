@@ -1,20 +1,15 @@
 package ort.da.sistemafacturas.modelo;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
+import lombok.ToString;
 
+@Getter
+@AllArgsConstructor
+@ToString
 public class Cliente {
 
-    @Getter
-    @Setter
     private String nombre;
-
-    public Cliente(String nombre) {
-        this.nombre = nombre;
-    }
-
-    @Override
-    public String toString() {
-        return "\nCliente{" + "nombre=" + nombre + '}';
-    }
+    private String cedula;
+    private String email;
 }

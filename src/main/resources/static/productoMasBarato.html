@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes producto más barato</title>
+    <link rel="stylesheet" href="css/ort.css">
+</head>
+<body>
+
+    <!-- HEADER ORT -->
+    <header class="header">
+        <div class="header-content">
+            <img src="img/ort-logo.png" alt="ORT" class="logo">
+
+            <div class="header-divider"></div>
+
+            <div class="header-title">
+                <h1>Sistema de Facturación</h1>
+                <p>Consulta Producto Más Barato</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="page">
+
+        <div class="card">
+            <h2>Clientes que compraron el producto más barato</h2>
+            <button id="btnConsultar">Consultar</button>
+        </div>
+
+        <div class="card">
+            <h2>Producto más barato</h2>
+
+            <p><strong>Código:</strong> <span id="codigo">-</span></p>
+            <p><strong>Nombre:</strong> <span id="nombre">-</span></p>
+            <p><strong>Precio:</strong> <span id="precio">-</span></p>
+            <p><strong>Stock:</strong> <span id="stock">-</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Clientes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Cédula</th>
+                        <th>Email</th>
+                        <th>Última compra</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes"></tbody>
+            </table>
+        </div>
+
+        <div id="mensaje"></div>
+
+    </main>
+
+    <script src="js/productoMasBarato.js"></script>
+
+</body>
+</html>

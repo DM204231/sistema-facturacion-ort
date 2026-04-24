@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alta de factura</title>
+    <link rel="stylesheet" href="css/ort.css">
+</head>
+<body>
+
+    <!-- HEADER ORT -->
+    <header class="header">
+        <div class="header-content">
+            <img src="img/ort-logo.png" alt="ORT" class="logo">
+
+            <div class="header-divider"></div>
+
+            <div class="header-title">
+                <h1>Sistema de Facturación</h1>
+                <p>Alta de Facturas</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="page">
+
+        <div class="card">
+            <h2>Total facturado</h2>
+            <p id="totalFacturado">$ 0</p>
+        </div>
+
+        <div class="card">
+            <h2>Iniciar factura</h2>
+
+            <label for="cedula">Cédula:</label>
+            <input type="text" id="cedula">
+
+            <button id="btnIniciar">Iniciar factura</button>
+        </div>
+
+        <div class="card">
+            <h2>Factura actual</h2>
+
+            <p><strong>Cliente:</strong> <span id="nombreCliente">-</span></p>
+            <p><strong>Fecha:</strong> <span id="fechaFactura">-</span></p>
+            <p><strong>Total factura:</strong> <span id="totalFactura">$ 0</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Agregar producto</h2>
+
+            <label for="codigoProducto">Código:</label>
+            <input type="number" id="codigoProducto">
+
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad">
+
+            <button id="btnAgregarProducto">Agregar producto</button>
+        </div>
+
+        <div class="card">
+            <h2>Líneas de factura</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Nombre producto</th>
+                        <th>Total línea</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaLineasBody"></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <button id="btnConfirmar">Confirmar factura</button>
+            <button id="btnDescartar">Descartar factura</button>
+        </div>
+
+        <div id="mensaje"></div>
+
+    </main>
+
+    <script src="js/facturas.js"></script>
+
+</body>
+</html>

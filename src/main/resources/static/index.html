@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Facturación</title>
+    <link rel="stylesheet" href="css/ort.css">
+</head>
+<body>
+
+    <!-- HEADER ORT -->
+    <header class="header">
+        <div class="header-content">
+            <img src="img/ort-logo.png" alt="ORT" class="logo">
+
+            <div class="header-divider"></div>
+
+            <div class="header-title">
+                <h1>Sistema de Facturación</h1>
+                <p>Ejercicio de Diseño de Aplicaciones</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="page">
+
+        <div class="card" style="text-align: center;">
+            <h2>Bienvenido</h2>
+            <p>Seleccioná una opción para comenzar</p>
+        </div>
+
+        <div class="card" style="text-align: center;">
+
+            <button onclick="ir('clientes.html')">
+                    Alta de Clientes
+            </button>
+
+            <br><br>
+
+            <button onclick="ir('productos.html')">
+                    Alta de Productos
+            </button>
+
+            <br><br>
+
+            <button onclick="ir('facturas.html')">
+                    Alta de Facturas
+            </button>
+
+            <br><br>
+
+            <button onclick="ir('productoMasBarato.html')">
+                    Consulta Producto Más Barato
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="js/index.js"></script>
+
+</body>
+</html>

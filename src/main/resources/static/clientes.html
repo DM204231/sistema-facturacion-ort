@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alta de nuevo cliente</title>
+    <link rel="stylesheet" href="css/ort.css">
+</head>
+<body>
+
+    <!-- HEADER ORT -->
+    <header class="header">
+        <div class="header-content">
+            <img src="img/ort-logo.png" alt="ORT" class="logo">
+
+            <div class="header-divider"></div>
+
+            <div class="header-title">
+                <h1>Sistema de Facturación</h1>
+                <p>Alta de Clientes</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="page">
+
+        <div class="card">
+            <h2>Alta de nuevo cliente</h2>
+
+            <div>
+                <label for="cedula">Cédula:</label>
+                <input type="text" id="cedula">
+                <button id="btnValidar">Validar</button>
+            </div>
+
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" disabled>
+            </div>
+
+            <div>
+                <label for="email">Email:</label>
+                <input type="text" id="email" disabled>
+            </div>
+
+            <div>
+                <button id="btnGuardar" disabled>Guardar cliente</button>
+            </div>
+
+            <div id="mensaje"></div>
+        </div>
+
+        <div class="card">
+            <h2>Clientes</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Cédula</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientesBody"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="js/clientes.js"></script>
+
+</body>
+</html>

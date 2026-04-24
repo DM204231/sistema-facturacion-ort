@@ -6,7 +6,7 @@ import ort.da.sistemafacturas.servicios.ServicioStock;
 
 public class DatosPrueba {
     
-      public static synchronized void cargar(){
+    public static synchronized void cargar() {
         ServicioStock sStock = ServicioStock.getInstancia();
         ServicioClientes sClientes = ServicioClientes.getInstancia();
         ServicioFacturas sFacturas = ServicioFacturas.getInstancia();
@@ -27,8 +27,11 @@ public class DatosPrueba {
                 { "Silicona neutra transparente", 2790, 110, 0 }
         });
 
-        Cliente[] clientes = agregarClientes(sClientes,
-                "Obras y Reformas S.R.L.", "Carlos Mendez", "Lucia Fernandez");
+        Cliente[] clientes = agregarClientes(sClientes, new String[][] {
+                { "Obras y Reformas S.R.L.", "1234567", "obrasyreformas@mail.com" },
+                { "Carlos Mendez", "2345678", "carlos@mail.com" },
+                { "Lucia Fernandez", "3456789", "lucia@mail.com" }
+        });
 
         for (int i = 0; i < 2; i++) {
             Factura factura = new Factura(clientes[i % clientes.length]);
@@ -38,38 +41,55 @@ public class DatosPrueba {
 
             factura.agregar(i % 4 + 1, productos[p1]);
             factura.agregar(i % 3 + 2, productos[p2]);
-            if (p3 != p1 && p3 != p2)
+
+            if (p3 != p1 && p3 != p2) {
                 factura.agregar(i % 2 + 1, productos[p3]);
+            }
 
             sFacturas.agregar(factura);
         }
+
+        // Factura de prueba para el Ejercicio 4:
+        // productos[7] = "Cinta teflon 12mm", el producto más barato.
+        Factura facturaProductoMasBarato = new Factura(clientes[0]);
+        facturaProductoMasBarato.agregar(1, productos[7]);
+        sFacturas.agregar(facturaProductoMasBarato);
     }
 
     private static Proveedor[] agregarProveedores(ServicioStock stock, String... nombres) {
         Proveedor[] proveedores = new Proveedor[nombres.length];
+
         for (int i = 0; i < nombres.length; i++) {
             proveedores[i] = new Proveedor(nombres[i]);
-            stock.agregar(proveedores[i]);
+            stock.agregarProveedor(proveedores[i]);
         }
+
         return proveedores;
     }
 
     private static Producto[] agregarProductos(ServicioStock stock, Proveedor[] proveedores, Object[][] datos) {
         Producto[] productos = new Producto[datos.length];
+
         for (int i = 0; i < datos.length; i++) {
-            productos[i] = new Producto((String) datos[i][0], (int) datos[i][1], (int) datos[i][2],
-                    proveedores[(int) datos[i][3]]);
-            stock.agregar(productos[i]);
+            productos[i] = stock.crearProducto(
+                    (String) datos[i][0],
+                    (int) datos[i][1],
+                    (int) datos[i][2],
+                    proveedores[(int) datos[i][3]]
+            );
         }
+
         return productos;
     }
 
-    private static Cliente[] agregarClientes(ServicioClientes clientesSistema, String... nombres) {
-        Cliente[] clientes = new Cliente[nombres.length];
-        for (int i = 0; i < nombres.length; i++) {
-            clientes[i] = new Cliente(nombres[i]);
+    private static Cliente[] agregarClientes(ServicioClientes clientesSistema, String[][] datos) {
+        Cliente[] clientes = new Cliente[datos.length];
+
+        for (int i = 0; i < datos.length; i++) {
+            clientes[i] = new Cliente(datos[i][0], datos[i][1], datos[i][2]);
             clientesSistema.agregar(clientes[i]);
         }
+
         return clientes;
     }
 }

@@ -1,21 +1,21 @@
 package ort.da.sistemafacturas.dto;
 
 import java.util.List;
+
 import lombok.Getter;
 import ort.da.sistemafacturas.modelo.Producto;
 
+@Getter
 public class ProductoDto {
 
-    @Getter
+    private int codigo;
     private String nombre;
-    @Getter
     private int precio;
-    @Getter
     private int unidades;
-    @Getter
     private ProveedorDto proveedor;
 
     public ProductoDto(Producto entidad) {
+        this.codigo = entidad.getCodigo();
         this.nombre = entidad.getNombre();
         this.precio = entidad.getPrecio();
         this.unidades = entidad.getStock();
